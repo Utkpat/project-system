@@ -5,7 +5,7 @@ const connectDB = async (retries = 5, delay = 2000) => {
     try {
       // This tells the server to look for your local MongoDB
       // Note: useNewUrlParser and useUnifiedTopology are not needed in Mongoose 9+
-      await mongoose.connect('mongodb://127.0.0.1:27017/project_db');
+      await mongoose.connect('process.env.MONGO_URI');
       console.log("✅ Database is Connected!");
       return true;
     } catch (err) {
